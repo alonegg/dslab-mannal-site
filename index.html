@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DSLAB 融合实验平台操作手册</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap');
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background-color: #f8fafc;
+            scroll-behavior: smooth;
+        }
+        .content-card {
+            background-color: white;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+        }
+        .content-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        }
+        .step-icon {
+            width: 1.5rem;
+            height: 1.5rem;
+            flex-shrink: 0;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 1.875rem; /* 3xl */
+            font-weight: 700;
+            color: #1f2937; /* gray-800 */
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom-width: 2px;
+            border-color: #dbeafe; /* blue-200 */
+        }
+        /* 使锚点在粘性头部下方对齐 */
+        main section[id] { scroll-margin-top: 100px; }
+        /* 导航高亮样式 */
+        .nav-link.active { color: #1f2937; border-bottom: 2px solid #3b82f6; }
+        /* 返回顶部按钮隐藏/显示控制 */
+        #backToTop.hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="bg-white/90 backdrop-blur sticky top-0 z-50 shadow-md">
+        <div class="container mx-auto px-6 py-3 flex items-center justify-between">
+            <div>
+                <h1 class="text-2xl md:text-3xl font-bold text-gray-800">DSLAB 融合实验平台</h1>
+                <p class="text-sm md:text-base text-gray-600">图文操作手册 (用户视角版)</p>
+            </div>
+            <nav class="hidden md:block">
+                <ul class="flex items-center gap-6">
+                    <li><a class="nav-link text-gray-600 hover:text-gray-900" href="#introduction">概览</a></li>
+                    <li><a class="nav-link text-gray-600 hover:text-gray-900" href="#quickstart">快速上手</a></li>
+                    <li><a class="nav-link text-gray-600 hover:text-gray-900" href="#student-guide">学生篇</a></li>
+                    <li><a class="nav-link text-gray-600 hover:text-gray-900" href="#teacher-guide">教师篇</a></li>
+                    <li><a class="nav-link text-gray-600 hover:text-gray-900" href="#platform-features">平台功能</a></li>
+                    <li><a class="nav-link text-gray-600 hover:text-gray-900" href="#faq">FAQ</a></li>
+                </ul>
+            </nav>
+            <div class="flex items-center gap-3">
+                <a href="#video" class="inline-flex items-center rounded-lg bg-blue-50 text-blue-700 px-4 py-2 hover:bg-blue-100">
+                    参考视频
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-6 py-8">
+        
+        <!-- Introduction Section -->
+        <section id="introduction" class="mb-12">
+            <div class="content-card p-8 text-center">
+                <h2 class="text-2xl font-bold text-gray-700 mb-4">欢迎使用 DSLAB 融合实验平台</h2>
+                <p class="text-gray-600 max-w-3xl mx-auto">本手册将从平台用户的角度，引导您轻松上手。无论您是参与课程的学生，还是创建课程的教师，都能在这里找到清晰的操作指引。</p>
+            </div>
+        </section>
+<!-- 目录链接卡片 -->
+        <section id="toc" class="mb-12">
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+                <a href="#introduction" class="content-card p-4 text-center hover:no-underline">
+                    <span class="block text-sm text-gray-500">目录</span>
+                    <span class="text-gray-800 font-semibold">概览</span>
+                </a>
+                <a href="#quickstart" class="content-card p-4 text-center hover:no-underline">
+                    <span class="block text-sm text-gray-500">目录</span>
+                    <span class="text-gray-800 font-semibold">快速上手</span>
+                </a>
+                <a href="#student-guide" class="content-card p-4 text-center hover:no-underline">
+                    <span class="block text-sm text-gray-500">目录</span>
+                    <span class="text-gray-800 font-semibold">学生篇</span>
+                </a>
+                <a href="#teacher-guide" class="content-card p-4 text-center hover:no-underline">
+                    <span class="block text-sm text-gray-500">目录</span>
+                    <span class="text-gray-800 font-semibold">教师篇</span>
+                </a>
+                <a href="#platform-features" class="content-card p-4 text-center hover:no-underline">
+                    <span class="block text-sm text-gray-500">目录</span>
+                    <span class="text-gray-800 font-semibold">平台功能</span>
+                </a>
+                <a href="#faq" class="content-card p-4 text-center hover:no-underline">
+                    <span class="block text-sm text-gray-500">目录</span>
+                    <span class="text-gray-800 font-semibold">FAQ</span>
+                </a>
+            </div>
+        </section>
+        
+        <div class="grid gap-12">
+
+            <!-- ======================= 学生篇 ======================= -->
+            <section id="student-guide">
+                <h2 class="section-title">学生篇：开始您的学习之旅</h2>
+                <div class="grid gap-12">
+                    <!-- 1. 参与课程实验 -->
+                    <section id="student-operations">
+                        <h3 class="text-2xl font-bold text-gray-700 mb-6 border-l-4 border-blue-500 pl-4">1. 参与课程实验</h3>
+                        <div class="content-card p-8">
+                            <p class="text-gray-600 mb-6">您可以方便地进入教师发布的实验环境，所有数据和课件都已预先加载好。</p>
+                            <div class="space-y-4">
+                                <div>
+                                    <h4 class="text-lg font-semibold text-gray-800 mb-2">进入实验环境 [视频 00:04:39]</h4>
+                                    <p class="text-gray-700">在课程页面找到对应实验，点击即可启动。平台会自动加载配置好的环境（通常十几秒内完成）。无论是 Jupyter、R Studio 还是 Matlab，启动后课件和数据已在指定目录中，可直接开始实验。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- 2. 实验文件管理 -->
+                    <section id="file-storage">
+                        <h3 class="text-2xl font-bold text-gray-700 mb-6 border-l-4 border-blue-500 pl-4">2. 实验文件管理：保存与下载</h3>
+                        <div class="content-card p-8">
+                            <p class="text-gray-600 mb-6">您在实验过程中产生的所有文件，如代码、报告、结果图等，都会被自动保存和同步。</p>
+                            <div class="space-y-6">
+                                <div>
+                                    <h4 class="text-lg font-semibold text-gray-800 mb-2">个人文件同步 [视频 00:06:35]</h4>
+                                    <ul class="list-disc pl-6 space-y-2 text-gray-700">
+                                        <li>实验环境中生成的文件会保存到个人空间的 <code class="px-1 py-0.5 bg-gray-100 rounded">storage</code> 目录。</li>
+                                        <li>可在平台“个人空间”直接访问与管理这些文件。</li>
+                                        <li>支持将文件直接下载到本地，实现与平台环境的共用。</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- 3. 开展自主实验 -->
+                    <section id="independent-experiment">
+                        <h3 class="text-2xl font-bold text-gray-700 mb-6 border-l-4 border-blue-500 pl-4">3. 开展自主实验</h3>
+                        <div class="content-card p-8">
+                            <p class="text-gray-600 mb-6">除了参与课程实验，您还可以根据自己的需求，申请资源进行自主探究性实验。</p>
+                            <div class="space-y-6">
+                                <div>
+                                    <h4 class="text-lg font-semibold text-gray-800 mb-2">申请与配置 [视频 00:08:17]</h4>
+                                    <ul class="list-disc pl-6 space-y-2 text-gray-700">
+                                        <li>选择实验类型（如 Matlab），预约时间，系统将预留资源。</li>
+                                        <li>选择计算实例（CPU/GPU）与内存大小（如 16G 内存）。</li>
+                                        <li>选择镜像（Java、JLB、Matlab 或 R 等）。</li>
+                                        <li>选择可见的数据集（共享、公共或私有），点击申请后系统自动预约。</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </section>
+
+            <!-- ======================= 教师篇 ======================= -->
+            <section id="teacher-guide" class="mt-12">
+                <h2 class="section-title">教师篇：创建与管理您的课程</h2>
+                <div class="grid gap-12">
+                     <!-- 4. 准备实验数据 -->
+                    <section id="data-management">
+                        <h3 class="text-2xl font-bold text-gray-700 mb-6 border-l-4 border-emerald-500 pl-4">4. 准备实验数据</h3>
+                        <div class="content-card p-8">
+                            <p class="text-gray-600 mb-6">课程的第一步是准备实验所需的数据集。您可以上传并管理所有教学资源。</p>
+                            <div class="space-y-6">
+                                <div>
+                                    <h4 class="text-lg font-semibold text-gray-800 mb-2">4.1 上传新数据 [视频 00:00:31]</h4>
+                                    <ul class="list-disc pl-6 space-y-2 text-gray-700">
+                                        <li>点击“新增”，选择要上传的数据文件（如图像识别数据集）。</li>
+                                        <li>选择或创建标签（如“机器学习”、“计算机视觉”等）。</li>
+                                        <li>设置数据共享属性：公有、公共或共享；选择“公共”可让所有用户可见。</li>
+                                        <li>填写元数据信息与名称，上传压缩包文件。</li>
+                                        <li>上传完成后数据将被定位并显示；教师可将相关数据共享给学生。</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h4 class="text-lg font-semibold text-gray-800 mb-2">4.2 配置数据信息 [视频 00:00:41]</h4>
+                                    <p class="text-gray-700">确认标签、可见性与元数据等设置，确保学生在课程中能直接使用该数据。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    
+                    <!-- 5. 创建课程与实验 -->
+                    <section id="course-management">
+                        <h3 class="text-2xl font-bold text-gray-700 mb-6 border-l-4 border-emerald-500 pl-4">5. 创建课程与实验项目</h3>
+                        <div class="content-card p-8">
+                            <p class="text-gray-600 mb-6">数据准备好后，您可以创建课程，并在课程中添加、配置和发布实验项目。</p>
+                            <div class="space-y-8">
+                                <div>
+                                    <h4 class="text-lg font-semibold text-gray-800 mb-2">5.1 创建实验项目 [视频 00:01:42]</h4>
+                                    <p class="text-gray-700 mb-0">在指定课程下，新建实验项目，填写项目名称、描述、实验原理与步骤等基本信息。</p>
+                                </div>
+                                <div>
+                                    <h4 class="text-lg font-semibold text-gray-800 mb-2">5.2 配置实验环境与资源 [视频 00:02:24]</h4>
+                                    <ul class="list-disc pl-6 space-y-2 text-gray-700">
+                                        <li><span class="font-bold text-emerald-600 mr-1">Step 1:</span>选择或新建实验环境，并上传课件（支持通过 GitHub/Git 进行管理）。</li>
+                                        <li><span class="font-bold text-emerald-600 mr-1">Step 2:</span>选择计算资源（CPU/GPU）与系统镜像（如 R、Python 等）。</li>
+                                        <li><span class="font-bold text-emerald-600 mr-1">Step 3:</span>为学生分配资源规格，例如 8G 显存、8G 内存、2 个 CPU。</li>
+                                        <li><span class="font-bold text-emerald-600 mr-1">Step 4:</span>挂载本次实验所需的数据集（可挂载多个数据机）。</li>
+                                        <li><span class="font-bold text-emerald-600 mr-1">Step 5:</span>设置课程的学生人数（如 30 人）与预约时间，最后点击“发布”。</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </section>
+
+            <!-- ======================= 平台通用功能 ======================= -->
+            <section id="platform-features" class="mt-12">
+                 <h2 class="section-title">平台通用功能</h2>
+                 <section id="other-features">
+                    <div class="content-card p-8">
+                        <div class="space-y-6">
+                            <div>
+                               <h3 class="text-xl font-semibold text-gray-800">镜像管理 [视频 00:07:47]</h3>
+                               <p class="text-gray-700 mt-2">平台内置了多种常用镜像。同时支持用户根据需求定制个性化镜像，或导入外部镜像以满足特殊实验需求。</p>
+                            </div>
+                            <hr>
+                            <div>
+                               <h3 class="text-xl font-semibold text-gray-800">资源使用情况 [视频 00:10:41]</h3>
+                               <p class="text-gray-700 mt-2">用户可以在个人中心清晰地看到自己各类资源（CPU、GPU、内存）的使用时长统计。</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white mt-12 py-6">
+        <div class="container mx-auto px-6 text-center text-gray-500">
+            <p>&copy; 2025 DSLAB 融合实验平台. 手册根据操作视频生成。</p>
+        </div>
+    </footer>
+    <!-- 返回顶部按钮 -->
+    <button id="backToTop" class="fixed bottom-6 right-6 hidden rounded-full bg-blue-600 text-white p-3 shadow-lg" aria-label="返回顶部">↑</button>
+
+    <!-- 交互脚本：锚点平滑滚动、导航高亮、返回顶部 -->
+    <script>
+      (function() {
+        const headerHeight = 80; // 粘性头部近似高度
+        const navLinks = document.querySelectorAll('a.nav-link');
+        const sections = Array.from(document.querySelectorAll('main section[id], section#faq'));
+        const backToTop = document.getElementById('backToTop');
+
+        // 点击导航平滑滚动并校准偏移
+        navLinks.forEach(link => {
+          link.addEventListener('click', (e) => {
+            const href = link.getAttribute('href') || '';
+            if (href.startsWith('#')) {
+              e.preventDefault();
+              const target = document.querySelector(href);
+              if (target) {
+                const top = target.getBoundingClientRect().top + window.scrollY - headerHeight + 6;
+                window.scrollTo({ top, behavior: 'smooth' });
+              }
+            }
+          });
+        });
+
+        // IntersectionObserver 高亮当前章节
+        const linkMap = new Map();
+        navLinks.forEach(l => linkMap.set(l.getAttribute('href'), l));
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              const id = '#' + entry.target.id;
+              navLinks.forEach(l => l.classList.remove('active'));
+              const active = linkMap.get(id);
+              if (active) active.classList.add('active');
+            }
+          });
+        }, { rootMargin: '-45% 0px -50% 0px', threshold: 0.01 });
+        sections.forEach(sec => observer.observe(sec));
+
+        // 返回顶部按钮显示/隐藏与滚动行为
+        if (backToTop) {
+          const toggleBackToTop = () => {
+            if (window.scrollY > 300) backToTop.classList.remove('hidden');
+            else backToTop.classList.add('hidden');
+          };
+          window.addEventListener('scroll', toggleBackToTop, { passive: true });
+          toggleBackToTop();
+          backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+        }
+      })();
+    </script>
+ </body>
+ </html>
+
+
+<!-- 在目录下方新增：参考视频链接（纯文本链接，不嵌入播放器） -->
+<section id="reference-videos" class="mb-12">
+  <div class="content-card p-6">
+    <h3 class="text-xl font-semibold text-gray-800 mb-3">参考视频</h3>
+    <p class="text-gray-700">您可以通过以下视频快速了解平台使用流程：</p>
+    <ul class="list-disc pl-6 mt-3 space-y-2">
+      <li>
+        <a href="https://youtu.be/hQHDozartXo" target="_blank" class="text-blue-600 hover:underline">YouTube: DSLAB 融合实验平台操作视频</a>
+      </li>
+      <li>
+        <a href="https://www.bilibili.com/video/BV1nX44eiEEF/" target="_blank" class="text-blue-600 hover:underline">Bilibili: DSLAB 融合实验平台操作视频</a>
+      </li>
+    </ul>
+  </div>
+</section>
+
